@@ -1,0 +1,32 @@
+components: []
+container:
+  event_bindings: {show: form_show}
+  properties:
+    background: ''
+    border: ''
+    foreground: ''
+    html: |
+      <div class="iframe-wrapper">
+        <iframe data-anvil-embed style="width: 100%; height: 50vh; border: none" allowfullscreen></iframe>
+      </div>
+
+      <script src="https://anvil.works/embed.js" async></script>
+
+      <script>
+        function setURL(url) {
+          $(this).find("iframe").attr("src", url);
+        }
+        function setHeight(height) {
+          $(this).find("iframe").css("height", height);
+        }
+      </script>
+    role: null
+    tooltip: ''
+    visible: true
+  type: HtmlTemplate
+custom_component: true
+events:
+- {default_event: true, name: event}
+properties:
+- {default_binding_prop: true, default_value: '', name: url, type: string}
+- {default_value: '', name: height, type: string}
